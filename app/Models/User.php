@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -33,5 +34,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    // Relación con las categorías
+    public function categorias(): HasMany
+    {
+        return $this->hasMany(Categoria::class, 'user_id');
+    }
+
+    // Relación con las tareas
+    public function tareas(): HasMany
+    {
+        return $this->hasMany(Tarea::class, 'user_id');
     }
 }
