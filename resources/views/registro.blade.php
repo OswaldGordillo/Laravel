@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro</title>
+    <link rel="stylesheet" href="{{ asset('css/registro.css') }}">
 </head>
 <body>
     <main>
@@ -53,7 +54,7 @@
                     name="password_confirmation" minlength="8" required>
             </p>
 
-            <button type="submit">Registrarme</button>
+            <button type="submit" class="btn-submit">Registrarme</button>
         </form>
 
         <p>
