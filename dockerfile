@@ -1,14 +1,20 @@
 FROM php:8.4-cli
 
-RUN apt-get update && apt-get install -y \
-    git \
-    unzip \
-    libzip-dev \
-    libpq-dev \
-    libicu-dev \
-    libxml2-dev \
-    && docker-php-ext-install pdo pdo_pgsql zip intl xml \
-    && rm -rf /var/lib/apt/lists/*
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/* 2>/dev/null || true \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get update --fix-missing \
+    && apt-get install -y --no-install-recommends \
+        git \
+        unzip \
+        libzip-dev \
+        libpq-dev \
+        libicu-dev \
+        libxml2-dev \
+        $PHPIZE_DEPS \
+    && pecl install pdo_pgsql zip intl \
+    && docker-php-ext-enable pdo_pgsql zip intl \
+    && apt-get purge -y --auto-remove $PHPIZE_DEPS \
+    && rm -rf /var/lib/apt/lists/* /tmp/pear
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 

@@ -17,6 +17,7 @@ class Tarea extends Model
         'fecha_inicio',
         'fecha_fin',
         'hora_inicio',
+        'hora_fin',
         'duracion_minutos',
         'estado',
     ];

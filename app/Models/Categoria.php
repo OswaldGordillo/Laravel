@@ -14,6 +14,7 @@ class Categoria extends Model
         'user_id',
         'nombre',
         'color',
+        'emoji',
     ];
 
     public function usuario(): BelongsTo
