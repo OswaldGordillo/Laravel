@@ -217,3 +217,17 @@ a:hover {
         padding: 38px 34px;
     }
 }
+
+.logo-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.logo {
+    display: block;
+    flex: none;
+    box-shadow: 0 8px 20px rgba(71, 224, 160, 0.22);
+    border-radius: 13px;
+}
